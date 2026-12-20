@@ -23,7 +23,9 @@ PNGs are named after the figure's \\label plus a hash of the image
 (fig:hook_figure -> fig-hook_figure-1a2b3c4d.png): LessWrong copies each image to
 its own CDN and caches it by URL, so a changed figure needs a new URL. A
 \\ContinuedFloat figure arrives as \\label{fig:continued-N} (rewritten by the
-makefile) and is named fig-continued-N-<hash>.png. Figures made of subtables
+makefile), is named fig-continued-N-<hash>.png, and carries on the panel letters
+of the figure before it. In a two-column style, figure* is drawn at the full text
+width and figure at the width of one column. Figures made of subtables
 (labels starting "tab:") are tables, so they are left alone. Old fig-*.png files
 in the output directory are deleted on each run.
 
@@ -96,7 +98,7 @@ def top_level(body):
 
 
 def figure_name(body, n):
-    cont = re.search(r"\\label\{(fig:continued-\d+)\}", body)
+    cont = re.search(r"\\label\{(fig:continued-\d+)[@}]", body)
     if cont:
         label = cont.group(1)
     else:
@@ -131,11 +133,19 @@ def render(figures, main_tex, outdir, dpi, pad_pt):
     build = outdir / "build"
     build.mkdir(parents=True, exist_ok=True)
     pages = []
-    for name, body in figures:
-        pages.append("\\begin{figure}[H]" + body + "\\end{figure}\n\\thispagestyle{empty}\n\\clearpage\n")
+    for name, body, wide in figures:
+        # [H] and not figure*, which would float to another page
+        pages.append(("\\LWwide" if wide else "\\LWnarrow") + "\\begin{figure}[H]" + body
+                     + "\\end{figure}\n\\thispagestyle{empty}\n\\clearpage\n")
     doc = (
         preamble(main_tex)
         + "\\pagestyle{empty}\n\\begin{document}\n"
+        # Switch between one and two columns, if the style has two.
+        + "\\makeatletter\\newif\\ifLWtwo\\if@twocolumn\\LWtwotrue\\fi\n"
+        + "\\def\\LWwide{\\ifLWtwo\\if@twocolumn\\onecolumn\\fi\\fi}\n"
+        + "\\def\\LWnarrow{\\ifLWtwo\\if@twocolumn\\else\\twocolumn\\fi\\fi}\\makeatother\n"
+        # icml2026.sty stops with an error at the end of a document without a title.
+        + "\\csname icml@noticeprintedtrue\\endcsname\n"
         # Text block geometry, read back from the log to crop to the text width.
         + "\\typeout{LWGEOM \\the\\hoffset;\\the\\oddsidemargin;\\the\\textwidth;"
         + "\\the\\paperwidth;\\the\\paperheight}\n"
@@ -169,7 +179,7 @@ def render(figures, main_tex, outdir, dpi, pad_pt):
         sys.exit(f"lw_figures.py: expected {len(figures)} pages, got {len(boxes)}")
     scale = dpi / 72
     page_h = paperh * tp
-    for page, ((name, _), (x0, y0, x1, y1)) in enumerate(zip(figures, boxes), start=1):
+    for page, ((name, _, _), (x0, y0, x1, y1)) in enumerate(zip(figures, boxes), start=1):
         cx0 = min(left, x0) - pad_pt
         cx1 = max(right, x1) + pad_pt
         top = page_h - y1 - pad_pt
@@ -181,7 +191,7 @@ def render(figures, main_tex, outdir, dpi, pad_pt):
     for old in outdir.glob("fig-*.png"):
         old.unlink()
     files = {}
-    for name, _ in figures:
+    for name, _, _ in figures:
         png = (build / f"{name}.png").read_bytes()
         files[name] = f"{name}-{hashlib.sha256(png).hexdigest()[:8]}.png"
         (outdir / files[name]).write_bytes(png)
@@ -208,11 +218,17 @@ def main():
     # Pass 1: find the figures. Pass 2 (after rendering, once the hashed file
     # names are known): point their \\includegraphics at the PNGs.
     figures = []
+    had_panels = False  # whether the figure before this one had any
     for m in FIGURE_RE.finditer(tex):
         body = m.group(2)
         if not re.search(r"\\label\{tab:", body):
-            figures.append((figure_name(body, len(figures) + 1), composite_body(body)))
-    names = [f for f, _ in figures]
+            name = figure_name(body, len(figures) + 1)
+            # Carry on the panel letters: (c) after (b), and not (a) again.
+            carry_on = name.startswith("fig-continued-") and had_panels
+            start = "\\ContinuedFloat" if carry_on else ""
+            had_panels = carry_on or bool(SUBFIGURE_RE.search(body))
+            figures.append((name, start + composite_body(body), "figure*" in m.group(1)))
+    names = [f for f, _, _ in figures]
     if len(set(names)) != len(names):
         sys.exit("lw_figures.py: two figures share a label: " + ", ".join(names))
     files = render(figures, args.main, outdir, args.dpi, args.pad)

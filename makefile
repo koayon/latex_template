@@ -228,7 +228,12 @@ arxiv:
 # (LaTeX does), so it leaves e.g. \input{figures/tables/...} unexpanded; those
 # files are inlined here, before the tabular flattening below sees them.
 # Pandoc drops \ContinuedFloat, so it becomes \label{fig:continued-N}, which
-# blog.lua reads as "same number as the previous figure".
+# blog.lua reads as "same number as the previous figure". The label goes at the
+# end of the figure, because pandoc loses a label that comes before subfigures.
+# If the figure has its own label, it is kept as \label{fig:continued-N@<label>}.
+# A file that can't be found is an error: latexpand only warns about it, and the
+# export would silently miss that section. (Only checked after \begin{document},
+# because the preamble may \input files that belong to TeX.)
 # Pandoc prints \cmidrule's arguments as text and gives up on a whole table at
 # >{\raggedright...} in a column spec or @{} in a \multicolumn spec, so those go.
 # Pandoc loses the captions and labels of subtables, so a table made of
@@ -239,8 +244,9 @@ arxiv:
 # (Each \# below is a literal #: in a make variable a bare # starts a comment.)
 MD_FLATTEN = $(LATEXPAND) $(MAIN) \
 	| $(FIX_PATHS) \
-	| perl -pe 's\#\\input\{([^}]+\.tex)\}\#-f $$1 ? do { open my $$fh, "<", $$1; local $$/; <$$fh> } : $$&\#ge' \
-	| perl -pe 's/\\ContinuedFloat/"\\label{fig:continued-" . ++$$n . "}"/ge' \
+	| perl -pe 's\#\\input\{([^}]+)\}\#my ($$f) = grep { -f } ($$1, "$$1.tex"); $$f ? do { open my $$fh, "<", $$f; local $$/; <$$fh> } : $$&\#ge' \
+	| perl -ne '$$doc = 1 if /\\begin\{document\}/; die "Missing file: $$_" if $$doc && /^[^%]*\\(?:input|include|import)\{/; print' \
+	| perl -0pe 's/\\ContinuedFloat\b(.*?)(\\end\{figure\*?\})/my ($$b, $$e, $$own) = ($$1, $$2, ""); my $$i = rindex($$b, "\\end{subfigure}"); $$i = 0 if $$i < 0; my $$t = substr($$b, $$i); $$own = "\@$$1" if $$t =~ s|\\label\{([^}]*)\}||; substr($$b, 0, $$i) . $$t . "\\label{fig:continued-" . ++$$n . "$$own}" . $$e/gse' \
 	| sed -E 's/\\cmidrule(\([^)]*\))?\{[^}]*\}//g' \
 	| perl -pe 's/>\{(\\[A-Za-z]+\s*)+\}//g; s/(\\multicolumn\{\d+\}\{)\@\{\}([lcr])(\@\{\})?\}/$$1$$2}/g' \
 	| perl -0pe 's\#\\begin\{table\}((?:(?!\\end\{table\}).)*?\\begin\{subtable\}.*?)\\end\{table\}\#my ($$b, $$c) = ($$1, ""); $$b =~ s/\{subtable\}/{subfigure}/g; $$b =~ s/^(.*?)(\\caption(\{(?:[^{}]++|(?3))*\})\s*(\\label\{[^}]*\})?)/$$1/s and $$c = $$2; "\\begin{figure}$$b$$c\\end{figure}"\#gse' \
@@ -252,8 +258,9 @@ MD_FLATTEN = $(LATEXPAND) $(MAIN) \
 
 md:
 	@echo "Building $(MD) from $(MAIN) (latexpand -> pandoc)"
-	$(MD_FLATTEN) \
-		| $(PANDOC) $(PANDOC_FLAGS) -o $(MD)
+	set -o pipefail; $(MD_FLATTEN) \
+		| $(PANDOC) $(PANDOC_FLAGS) -o $(MD) \
+		|| { rm -f $(MD); echo "$(MD) was not written: see the error above"; exit 1; }
 	@echo "Wrote ./$(MD)"
 
 # LessWrong's Markdown editor shows raw HTML as text, can't size images or put

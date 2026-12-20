@@ -63,12 +63,29 @@ local in_appendix, appendix_level, app_n = false, nil, 0
 -- Subfigures are nested Figures: they share the parent's number and get a
 -- letter ("4a"), like LaTeX's subcaption. Needs a top-down walk so the parent
 -- is seen before its subfigures.
+-- A continued figure carries on from the last panel of the figure before it.
+local panel_n = 0
+local function number_panels(fig, kind, n)
+  for _, b in ipairs(fig.content) do
+    if b.t == "Figure" then
+      panel_n = panel_n + 1
+      local letter = string.char(96 + panel_n)
+      if b.identifier == "" then b.identifier = fig.identifier .. "-" .. letter end
+      labels[b.identifier] = { kind = kind, num = n .. letter, sub = letter }
+    end
+  end
+end
+
 local function collect_figure(fig)
   if labels[fig.identifier] and labels[fig.identifier].sub then return nil end
   -- \ContinuedFloat arrives as \label{fig:continued-N} (rewritten in the
   -- makefile, since pandoc drops it): the figure keeps the previous number.
-  if fig.identifier:match("^fig:continued%-") then
+  -- Its own label, if it has one, comes after an "@".
+  local own = fig.identifier:match("^fig:continued%-%d+@?(.*)$")
+  if own then
     labels[fig.identifier] = { kind = "fig", num = fig_n, continued = true }
+    if own ~= "" then labels[own] = { kind = "fig", num = fig_n } end
+    number_panels(fig, "fig", fig_n)
     return fig
   end
   -- A table made of subtables arrives as a figure of subfigures (rewritten in
@@ -82,15 +99,8 @@ local function collect_figure(fig)
   end
   if fig.identifier == "" then fig.identifier = "fig:auto-" .. fig_n end
   labels[fig.identifier] = { kind = kind, num = n }
-  local sub_n = 0
-  for _, b in ipairs(fig.content) do
-    if b.t == "Figure" then
-      sub_n = sub_n + 1
-      local letter = string.char(96 + sub_n)
-      if b.identifier == "" then b.identifier = fig.identifier .. "-" .. letter end
-      labels[b.identifier] = { kind = kind, num = n .. letter, sub = letter }
-    end
-  end
+  panel_n = 0
+  number_panels(fig, kind, n)
   -- Don't descend into a table group, so collect_table doesn't number its parts.
   if kind == "tab" then return fig, false end
   return fig
