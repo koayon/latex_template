@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<!--
+  POLISHING REVIEW REPORT TEMPLATE
+  Copy this file to reviews/<YYYY-MM-DD>/polishing_<scope>.html and fill it in.
+  - Keep the <style> block exactly as it is. The file must be self-contained: no external CSS, JS or fonts.
+  - Replace every {{PLACEHOLDER}} and example element. Repeat components as needed. Delete empty sections (and their nav links).
+  - Never include anything already in the .tex: no list of edits made, no REVIEW comment text or index, no caption edits already applied. The author reviews those in the diff.
+  - Number report points consecutively (V-1, V-2, … in the order they appear here, with no gaps) and give each id="V-n", matching "% REVIEW: See report point V-n" in the .tex.
+  - Only link to V-n IDs that exist as report points in this file. For issues that live only in the .tex (a direct edit or a short REVIEW comment), describe the claim or issue in words instead of citing its ID.
+  - Escape <, > and & in quoted LaTeX or text.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polishing review: {{SCOPE}}</title>
+<style>
+:root {
+  --bg: #f7f7f5; --card: #ffffff; --text: #1f2328; --muted: #656d76; --border: #d8dee4;
+  --green: #1a7f37; --green-bg: #dafbe1; --orange: #9a6700; --orange-bg: #fff1c2;
+  --red: #cf222e; --red-bg: #ffe1e3; --blue: #0969da; --blue-bg: #ddf4ff; --grey-bg: #eef1f4;
+  --accent: #6639ba;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1117; --card: #161b22; --text: #e6edf3; --muted: #8d96a0; --border: #30363d;
+    --green: #3fb950; --green-bg: #12261e; --orange: #d29922; --orange-bg: #2b2111;
+    --red: #f85149; --red-bg: #2d1316; --blue: #58a6ff; --blue-bg: #0f2437; --grey-bg: #21262d;
+    --accent: #a371f7;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+main { max-width: 980px; margin: 0 auto; padding: 24px 16px 80px; }
+h1 { font-size: 26px; margin: 0 0 4px; }
+h2 { font-size: 19px; margin: 36px 0 12px; padding-bottom: 6px; border-bottom: 2px solid var(--border); }
+h3 { font-size: 16px; margin: 22px 0 8px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.meta { color: var(--muted); font-size: 13px; }
+nav.toc { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0; margin: 12px 0 0;
+  border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; }
+nav.toc a { color: var(--blue); text-decoration: none; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin: 10px 0; }
+.card.left-green { border-left: 5px solid var(--green); }
+.card.left-orange { border-left: 5px solid var(--orange); }
+.card.left-red { border-left: 5px solid var(--red); }
+.card.left-blue { border-left: 5px solid var(--blue); }
+.badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 999px;
+  margin: 0 4px 4px 0; white-space: nowrap; border: 1px solid transparent; }
+.b-green { color: var(--green); background: var(--green-bg); border-color: var(--green); }
+.b-orange { color: var(--orange); background: var(--orange-bg); border-color: var(--orange); }
+.b-red { color: var(--red); background: var(--red-bg); border-color: var(--red); }
+.b-blue { color: var(--blue); background: var(--blue-bg); border-color: var(--blue); }
+.b-grey { color: var(--muted); background: var(--grey-bg); border-color: var(--border); }
+.b-star { color: var(--accent); border-color: var(--accent); background: transparent; }
+table { width: 100%; border-collapse: collapse; }
+td, th { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+th { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.verdict td:first-child { width: 170px; font-weight: 600; }
+.verdict td:nth-child(2) { width: 130px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 700px) { .two { grid-template-columns: 1fr; } .verdict td:nth-child(2) { width: auto; } }
+.label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 4px; }
+blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid var(--border); color: var(--muted); }
+code, .tex { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px;
+  background: var(--grey-bg); padding: 1px 5px; border-radius: 4px; }
+.chips span { display: inline-block; background: var(--grey-bg); border-radius: 6px; padding: 2px 10px; margin: 2px; font-weight: 600; }
+details { background: var(--card); border: 1px solid var(--border); border-radius: 10px; margin: 8px 0; }
+details > summary { cursor: pointer; padding: 10px 14px; list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary::before { content: "▸"; display: inline-block; width: 16px; color: var(--muted); }
+details[open] > summary::before { content: "▾"; }
+details > .body { padding: 0 16px 12px 30px; }
+.point-id { font-family: ui-monospace, Menlo, monospace; font-weight: 700; color: var(--accent); margin-right: 6px; }
+.options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+@media (max-width: 700px) { .options { grid-template-columns: 1fr; } }
+.opt { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+.opt.rec { border: 2px solid var(--green); background: var(--green-bg); }
+.opt .label { margin: 0 0 4px; }
+.exp { display: grid; grid-template-columns: 34px 1fr; gap: 10px; }
+.exp .n { font-weight: 700; font-size: 18px; color: var(--muted); }
+.exp .why { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+ul { padding-left: 20px; margin: 6px 0; }
+li { margin: 3px 0; }
+.small { font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Polishing review: {{SCOPE}}</h1>
+<div class="meta">{{DATE}} · scope: <code>{{FILES}}</code> · PDF: {{fresh | stale (reason)}} · reviewers: {{LIST}}</div>
+<div class="meta">Conventions applied: {{UK/US spelling · venue/register · canonical terms · line-per-clause · cite style}}</div>
+
+<nav class="toc">
+  <a href="#warnings">Structural warnings</a><a href="#summary">Summary</a><a href="#points">Report points</a>
+  <a href="#figures">Figures &amp; tables</a><a href="#footnotes">Footnotes</a><a href="#questions">Questions</a>
+  <a href="#outside">Outside scope</a><a href="#reader">Reader's log</a><a href="#nits">Remaining nits</a>
+</nav>
+
+<!-- ============ STRUCTURAL WARNINGS (omit if none) ============ -->
+<h2 id="warnings">⚠️ Structural warnings</h2>
+<div class="card left-orange"><p class="small">For awareness only; polishing went ahead.</p><ul><li>{{one line each}}</li></ul></div>
+
+<!-- ============ SUMMARY ============ -->
+<h2 id="summary">Summary</h2>
+<div class="card">{{3–5 sentences: overall clarity and beauty verdict, and the biggest remaining wins.}}</div>
+<h3>Top polish points still to act on</h3>
+<div class="card left-blue"><ol><li>{{point}} <a href="#V-1" class="small">V-1</a></li></ol></div>
+<h3>What reads well</h3>
+<div class="card left-green"><ul><li>{{strength to protect}}</li></ul></div>
+
+<!-- ============ REPORT POINTS ============ -->
+<h2 id="points">Report points</h2>
+<p class="small">Only issues that aren't fully captured in the <code>.tex</code>. <code>% REVIEW: See report point V-n</code> comments refer to these.</p>
+<!-- One <details> per point with id="V-n". Severity: b-orange "Major" | b-grey "Minor" | b-grey "Nit".
+     Layer: b-blue "Clarity" | b-blue "Beauty". -->
+<details id="V-1" open>
+  <summary><span class="point-id">V-1</span><strong>{{title}}</strong>
+    <span class="badge b-orange">Major</span><span class="badge b-blue">Clarity</span>
+    <span class="small"><code>{{file:line}}</code></span></summary>
+  <div class="body">
+    <blockquote>{{quoted text}}</blockquote>
+    <p><b>Issue:</b> {{…}}</p>
+    <p><b>Suggested rewrite:</b> {{…}}</p>
+  </div>
+</details>
+
+<!-- ============ FIGURES & TABLES ============ -->
+<h2 id="figures">Figures &amp; tables</h2>
+<!-- One card per float that still needs work. Verdict badge: b-green "Caption good" | b-orange "Caption needs work" | b-red "Image needs regenerating". -->
+<div class="card">
+  <strong>{{Figure 1: label}}</strong> <span class="badge b-red">Image needs regenerating</span>
+  <p><b>5-second takeaway:</b> {{…}}</p>
+  <ul><li>{{design or image suggestion still to act on}}</li></ul>
+</div>
+
+<!-- ============ FOOTNOTES ============ -->
+<h2 id="footnotes">Footnotes still to act on</h2>
+<p class="small">Only footnotes whose verdict wasn't applied directly.</p>
+<div class="card"><table>
+  <tr><th>Location</th><th>Footnote</th><th>Verdict</th></tr>
+  <!-- Verdict badges: b-orange "Move to appendix" | b-red "Drop" | b-blue "Move into text" | b-green "Keep" -->
+  <tr><td><code>{{file:line}}</code></td><td>{{first words…}}</td><td><span class="badge b-orange">Move to appendix</span></td></tr>
+</table></div>
+
+<!-- ============ QUESTIONS ============ -->
+<h2 id="questions">Questions for you</h2>
+<div class="card">
+  <strong>Q1. {{question}}</strong>
+  <div class="options">
+    <div class="opt rec"><div class="label">A · Recommended</div>{{option A}}</div>
+    <div class="opt"><div class="label">B</div>{{option B}}</div>
+  </div>
+  <div class="small" style="margin-top:6px">{{why A}}</div>
+</div>
+
+<!-- ============ OUTSIDE SCOPE ============ -->
+<h2 id="outside">Outside scope, for you to decide</h2>
+<div class="card left-orange"><ul><li><code>{{file:line}}</code>: {{non-mechanical issue}}</li></ul></div>
+
+<!-- ============ READER'S LOG ============ -->
+<h2 id="reader">Reader's log (read-aloud)</h2>
+<details><summary><strong>Stumbles and raw reactions</strong></summary><div class="body"><ul><li>{{PDF p.N: …}}</li></ul></div></details>
+<details><summary><strong>Haiku reader: stumbles the full-strength reader didn't have</strong></summary><div class="body"><ul><li>{{PDF p.N: …}}</li></ul></div></details>
+
+<!-- ============ REMAINING NITS ============ -->
+<h2 id="nits">Remaining nits (not auto-fixed)</h2>
+<details><summary><strong>{{N}} nits</strong></summary><div class="body"><ul><li><code>{{file:line}}</code>: {{nit}} <span class="small">({{why it wasn't changed automatically}})</span></li></ul></div></details>
+
+</main>
+</body>
+</html>

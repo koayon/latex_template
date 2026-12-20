@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(make pdf)",
+      "Bash(latexmk *)",
+      "Bash(chktex *)"
+    ]
+  }
+}

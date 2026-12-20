@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<!--
+  STRUCTURAL REVIEW REPORT TEMPLATE
+  Copy this file to reviews/<YYYY-MM-DD>/structural_<scope>.html and fill it in.
+  - Keep the <style> block exactly as it is. The file must be self-contained: no external CSS, JS or fonts.
+  - Every {{PLACEHOLDER}} and every example element is there to be replaced. Repeat a component as often as needed. Delete any section that would be empty (and its nav link).
+  - Never include anything that is already in the .tex: no list of edits made, no REVIEW comment text or index. The author reviews those in the diff.
+  - Number report points consecutively (V-1, V-2, … in the order they appear here, with no gaps) and give each id="V-n", so that "% REVIEW: See report point V-n" in the .tex can be found with Ctrl-F or a #V-n link.
+  - Only link to V-n IDs that exist as report points in this file. For issues that live only in the .tex (a direct edit or a short REVIEW comment), describe the claim or issue in words instead of citing its ID.
+  - Escape <, > and & in quoted LaTeX or text.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Structural review: {{SCOPE}}</title>
+<style>
+:root {
+  --bg: #f7f7f5; --card: #ffffff; --text: #1f2328; --muted: #656d76; --border: #d8dee4;
+  --green: #1a7f37; --green-bg: #dafbe1; --orange: #9a6700; --orange-bg: #fff1c2;
+  --red: #cf222e; --red-bg: #ffe1e3; --blue: #0969da; --blue-bg: #ddf4ff; --grey-bg: #eef1f4;
+  --accent: #6639ba;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1117; --card: #161b22; --text: #e6edf3; --muted: #8d96a0; --border: #30363d;
+    --green: #3fb950; --green-bg: #12261e; --orange: #d29922; --orange-bg: #2b2111;
+    --red: #f85149; --red-bg: #2d1316; --blue: #58a6ff; --blue-bg: #0f2437; --grey-bg: #21262d;
+    --accent: #a371f7;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+main { max-width: 980px; margin: 0 auto; padding: 24px 16px 80px; }
+h1 { font-size: 26px; margin: 0 0 4px; }
+h2 { font-size: 19px; margin: 36px 0 12px; padding-bottom: 6px; border-bottom: 2px solid var(--border); }
+h3 { font-size: 16px; margin: 22px 0 8px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.meta { color: var(--muted); font-size: 13px; }
+nav.toc { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0; margin: 12px 0 0;
+  border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; }
+nav.toc a { color: var(--blue); text-decoration: none; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin: 10px 0; }
+.card.left-green { border-left: 5px solid var(--green); }
+.card.left-orange { border-left: 5px solid var(--orange); }
+.card.left-red { border-left: 5px solid var(--red); }
+.card.left-blue { border-left: 5px solid var(--blue); }
+.badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 999px;
+  margin: 0 4px 4px 0; white-space: nowrap; border: 1px solid transparent; }
+.b-green { color: var(--green); background: var(--green-bg); border-color: var(--green); }
+.b-orange { color: var(--orange); background: var(--orange-bg); border-color: var(--orange); }
+.b-red { color: var(--red); background: var(--red-bg); border-color: var(--red); }
+.b-blue { color: var(--blue); background: var(--blue-bg); border-color: var(--blue); }
+.b-grey { color: var(--muted); background: var(--grey-bg); border-color: var(--border); }
+.b-star { color: var(--accent); border-color: var(--accent); background: transparent; }
+table { width: 100%; border-collapse: collapse; }
+td, th { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+th { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.verdict td:first-child { width: 170px; font-weight: 600; }
+.verdict td:nth-child(2) { width: 130px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 700px) { .two { grid-template-columns: 1fr; } .verdict td:nth-child(2) { width: auto; } }
+.label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 4px; }
+blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid var(--border); color: var(--muted); }
+code, .tex { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px;
+  background: var(--grey-bg); padding: 1px 5px; border-radius: 4px; }
+.chips span { display: inline-block; background: var(--grey-bg); border-radius: 6px; padding: 2px 10px; margin: 2px; font-weight: 600; }
+details { background: var(--card); border: 1px solid var(--border); border-radius: 10px; margin: 8px 0; }
+details > summary { cursor: pointer; padding: 10px 14px; list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary::before { content: "▸"; display: inline-block; width: 16px; color: var(--muted); }
+details[open] > summary::before { content: "▾"; }
+details > .body { padding: 0 16px 12px 30px; }
+.point-id { font-family: ui-monospace, Menlo, monospace; font-weight: 700; color: var(--accent); margin-right: 6px; }
+.options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+@media (max-width: 700px) { .options { grid-template-columns: 1fr; } }
+.opt { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+.opt.rec { border: 2px solid var(--green); background: var(--green-bg); }
+.opt .label { margin: 0 0 4px; }
+.exp { display: grid; grid-template-columns: 34px 1fr; gap: 10px; }
+.exp .n { font-weight: 700; font-size: 18px; color: var(--muted); }
+.exp .why { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+ul { padding-left: 20px; margin: 6px 0; }
+li { margin: 3px 0; }
+.small { font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Structural review: {{SCOPE}}</h1>
+<div class="meta">{{DATE}} · scope: <code>{{FILES}}</code> · PDF: {{fresh | stale (reason)}} · reviewers: {{LIST}}</div>
+
+<nav class="toc">
+  <a href="#verdict">Verdict</a><a href="#top">Top changes</a><a href="#working">What's working</a>
+  <a href="#experiments">Suggested experiments</a><a href="#points">Report points</a><a href="#questions">Questions</a>
+  <a href="#outside">Outside scope</a><a href="#reader">Cold reader</a><a href="#handover">Hand-over</a>
+</nav>
+
+<!-- ============ VERDICT ============ -->
+<h2 id="verdict">Verdict</h2>
+<div class="card">
+<!-- Status badges: b-green "✅ Solid" | b-orange "⚠️ Needs work" | b-red "❌ Broken" -->
+<table class="verdict">
+  <tr><td>1. Thesis</td><td><span class="badge b-orange">⚠️ Needs work</span></td><td>{{one line}}</td></tr>
+  <tr><td>2. Contributions</td><td><span class="badge b-green">✅ Solid</span></td><td>{{one line}}</td></tr>
+  <tr><td>3. Story</td><td><span class="badge b-orange">⚠️ Needs work</span></td><td>{{one line}}</td></tr>
+  <tr><td>4. Structure</td><td><span class="badge b-red">❌ Broken</span></td><td>{{one line}}</td></tr>
+  <tr><td>5. Soundness</td><td><span class="badge b-red">❌ Broken</span></td><td>{{one line}}</td></tr>
+</table>
+</div>
+
+<div class="two">
+  <div class="card left-blue"><div class="label">What a first-time reader takes away</div>“{{cold reader's one-line thesis}}”</div>
+  <div class="card left-green"><div class="label">What you intended (pre_writing)</div>“{{intended thesis}}”</div>
+</div>
+<div class="card left-blue"><div class="label">What a faster, less expert reader takes away (Haiku)</div>“{{Haiku cold reader's one-line thesis}}”</div>
+<div class="card"><div class="label">Gap</div>{{one or two sentences, or "They match."}}
+  <div class="label" style="margin-top:10px">Five words a reader remembers</div>
+  <div class="chips"><span>{{word}}</span><span>{{word}}</span><span>{{word}}</span><span>{{word}}</span><span>{{word}}</span></div>
+</div>
+
+<!-- ============ TOP CHANGES ============ -->
+<h2 id="top">The changes that matter most</h2>
+<!-- 3–5 cards. Border colour: left-red for make-or-break, left-orange for major. -->
+<div class="card left-red">
+  <strong>1. {{title}}</strong><br>
+  <span class="badge b-grey">{{layer}}</span><span class="badge b-red">Make-or-break</span>
+  <a href="#V-1" class="small">V-1</a>
+  <div>{{2–3 sentences: the problem, why it matters, the suggested direction.}}</div>
+</div>
+
+<!-- ============ WHAT'S WORKING ============ -->
+<h2 id="working">What's working</h2>
+<div class="card left-green"><ul><li>{{strength to protect}}</li></ul></div>
+
+<!-- ============ SUGGESTED EXPERIMENTS ============ -->
+<h2 id="experiments">Suggested experiments</h2>
+<p class="small">Every additional experiment, control, ablation or baseline the reviewers proposed, sorted by importance and then difficulty. They are not filtered by deadline; you choose which to run.
+  Badge colours: green is favourable (high importance, low difficulty), orange is medium, red is unfavourable (low importance, high difficulty).</p>
+<!-- One card per experiment. Always write the words "importance" and "difficulty" in the badges.
+     Importance: b-green "High importance" | b-orange "Medium importance" | b-red "Low importance"
+     Difficulty: b-green "Low difficulty" | b-orange "Medium difficulty" | b-red "High difficulty"
+     Add <span class="badge b-star">★ Quick win</span> when it is High importance AND Low difficulty.
+     Sort strictly: all High importance first (Low → Medium → High difficulty within each), then Medium importance, then Low. For a range like "L–M", use the higher difficulty. -->
+<div class="card">
+  <div class="exp"><div class="n">1</div><div>
+    <span class="badge b-green">High importance</span><span class="badge b-green">Low difficulty</span><span class="badge b-star">★ Quick win</span>
+    <div><strong>{{what to run, concretely}}</strong></div>
+    <div class="why"><b>Addresses:</b> {{claim / alternative hypothesis}} (<a href="#V-4">V-4</a>) ·
+      <b>Why it matters:</b> {{one line}} · <b>What it takes:</b> {{e.g. re-score existing outputs}}</div>
+  </div></div>
+</div>
+
+<!-- ============ REPORT POINTS ============ -->
+<h2 id="points">Report points</h2>
+<p class="small">Only issues that aren't fully captured in the <code>.tex</code>. <code>% REVIEW: See report point V-n</code> comments refer to these.</p>
+<!-- Group by layer with <h3>. One <details> per point, with id="V-n". Open the make-or-break ones by default (add `open`).
+     Severity: b-red "Make-or-break" | b-orange "Major" | b-grey "Minor".
+     Type: b-blue "Deep suggestion" | b-blue "Writing suggestion" | b-blue "Raw reaction". -->
+<h3>Thesis &amp; contributions</h3>
+<details id="V-1" open>
+  <summary><span class="point-id">V-1</span><strong>{{title}}</strong>
+    <span class="badge b-red">Make-or-break</span><span class="badge b-blue">Deep suggestion</span>
+    <span class="small"><code>{{file:line}}</code></span></summary>
+  <div class="body">
+    <blockquote>{{quoted text}}</blockquote>
+    <p><b>Issue:</b> {{why it matters to the reader or the argument}}</p>
+    <p><b>Suggestion:</b> {{concrete direction}}</p>
+  </div>
+</details>
+<h3>Story</h3>
+<h3>Structure</h3>
+<h3>Soundness</h3>
+<!-- Optional: claim → evidence table, alternative-hypotheses table (use <table>, and a ruled out / partial / not addressed badge per row). -->
+
+<!-- ============ QUESTIONS ============ -->
+<h2 id="questions">Questions for you</h2>
+<div class="card">
+  <strong>Q1. {{question}}</strong>
+  <div class="options">
+    <div class="opt rec"><div class="label">A · Recommended</div>{{option A}}</div>
+    <div class="opt"><div class="label">B</div>{{option B}}</div>
+  </div>
+  <div class="small" style="margin-top:6px">{{why A}}</div>
+</div>
+
+<!-- ============ OUTSIDE SCOPE ============ -->
+<h2 id="outside">Outside scope, for you to decide</h2>
+<div class="card left-orange"><ul><li><code>{{file:line}}</code>: {{non-mechanical issue outside the reviewed section}}</li></ul></div>
+
+<!-- ============ COLD READER ============ -->
+<h2 id="reader">Cold reader's log</h2>
+<details><summary><strong>Figures test, stumbles and raw reactions</strong></summary><div class="body">
+  <p><b>Story from the figures alone:</b> {{…}}</p>
+  <ul><li>{{where they got lost / reread / reacted}}</li></ul>
+  <p><b>Haiku reader:</b> {{figures-test story, and where it got lost that the full-strength reader didn't}}</p>
+</div></details>
+
+<!-- ============ HAND-OVER ============ -->
+<h2 id="handover">Hand-over to polishing review</h2>
+<details><summary><strong>Sentence-level items noticed but out of scope</strong></summary><div class="body"><ul><li>{{…}}</li></ul></div></details>
+
+<!-- Optional appendix: page map, topic-sentence skim, full claim inventory, each in a <details>. -->
+
+</main>
+</body>
+</html>
