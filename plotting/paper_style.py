@@ -33,8 +33,11 @@ GREYS = ["#4D4D4D", "#7F7F7F", "#A6A6A6", "#C8C8C8"]  # for lines, which need te
 BAR_GREY = "#BDBDBD"
 
 
-def use(font="palatino"):
-    """Switch on the style. Use font="times" for ICLR, NeurIPS and ICML."""
+def use(font="palatino", post=False):
+    """Switch on the style. Use font="times" for ICLR, NeurIPS and ICML.
+
+    post=True makes the text 45% larger, for blog posts and slides.
+    """
     for file in (HERE / "fonts").glob("*.ttf"):
         font_manager.fontManager.addfont(file)
     plt.style.use(HERE / "paper.mplstyle")
@@ -51,6 +54,10 @@ def use(font="palatino"):
                 "mathtext.fallback": "stix",
             }
         )
+    if post:
+        for part in ("font", "axes.title", "axes.label", "xtick.label", "ytick.label", "legend.font"):
+            key = "font.size" if part == "font" else part + "size"
+            mpl.rcParams[key] *= 1.45
 
 
 def figure(width=HALF, height=None, nrows=1, ncols=1, **kwargs):
@@ -163,7 +170,7 @@ def note(ax, text, point, offset=(15, 15)):
 
 def headline(fig, claim, detail=None):
     """Put the claim on the chart itself, for posts and slides. In a paper, put it in the caption."""
-    fig.suptitle(claim, x=0.01, ha="left", weight="bold", size=10)
+    fig.suptitle(claim, x=0.01, ha="left", weight="bold", size=1.25 * mpl.rcParams["font.size"])
     if detail:
         fig.axes[0].set_title(detail, weight="normal", color=MUTED, pad=2)
 

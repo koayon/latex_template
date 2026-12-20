@@ -47,8 +47,18 @@ axes[0].set_ylabel("Accuracy (%)")
 axes[0].set_ylim(0, 45)
 ps.save(fig, OUT / "panels", PNG)
 
-# 4. For a post or a talk, put the claim on the chart
-fig, ax = ps.figure(4, 2.6)
-ps.bars(ax, names, [31.1, 35.7, 37.7, 55.2], errors=[3.6, 3.8, 3.7, 3.7], highlight="Ours")
-ps.headline(fig, "Our method beats the best baseline by 17 points", "Accuracy, % of 500 questions")
-ps.save(fig, OUT / "headline", PNG)
+# 4. The same trend for a post or a talk: bigger text and more words (see PLOTTING.md)
+ps.use(post=True)
+fig, ax = ps.figure(5, 3.4)
+for scale in (0.5, 0.65, 0.8):  # minor baselines, faded and not labelled
+    ax.plot(x, series["Baseline 2"] * scale, color="#CFCFCF", lw=0.8, zorder=2)
+ax.axhline(10, color="#8C8C8C", lw=0.8, ls="--", zorder=1)
+ax.annotate("chance", (18, 10), xytext=(0, 3), textcoords="offset points", color=ps.MUTED, style="italic")
+main = {"Ours": series["Ours"], "Best baseline": series["Baseline 1"]}
+ps.lines(ax, x, main, highlight="Ours", markers=False)
+ps.note(ax, "already works\nat layer 8", (8, 15), (-22, 38))
+ps.headline(fig, "Our method works much earlier in the model", "Accuracy, %")
+ax.set_xlabel("Layer")
+ax.set_xticks(x[::2])
+ax.set_ylim(0, 46)
+ps.save(fig, OUT / "post", PNG)

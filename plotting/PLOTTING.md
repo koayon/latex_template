@@ -13,16 +13,19 @@ Read it yourself, or give it to Claude with a chart to clean up:
 2. **Keep only what supports the claim.** Move everything else to the appendix or cut it.
 3. **Pick the simplest chart that shows it:**
    - comparing a few methods: bars, sorted by value or in the paper's usual order
-   - a trend: lines
+   - a trend: lines, but more than about four get hard to read
+   - noisy data: the points drawn faintly, with a smoothed line on top (say in the caption how you smoothed it)
    - the same comparison in several settings: small panels with shared axes
    - two or three numbers: a sentence, not a chart
 
 ## Making the point obvious
 
 4. **One strong colour for the point, grey for everything else.** Use a second colour only for a second comparison that the text discusses.
+   A new colour suggests a new category, so for emphasis within one category use a lighter or darker shade.
 5. **Same method, same colour, same order** in every figure, table and caption. Set them once at the top of the plotting code.
 6. **Label lines and bars directly.** Use a legend only when direct labels would collide, and put it in the same order as the data.
 7. **Explain the important part on the chart** with one short note or a shaded region. One is usually enough.
+   Shade a region grey if it is background (`ps.region`), or in colour if it is the main message (`ax.axvspan(start, end, color=ps.BLUE, alpha=0.1, lw=0)`).
 
 ## Being honest
 
@@ -43,6 +46,16 @@ Read it yourself, or give it to Claude with a chart to clean up:
 16. **Make the figure at its printed size** (`ps.FULL`, `ps.HALF` or `ps.THIRD`) and include it in LaTeX without a width. Text is then 8pt on the page.
 17. **Save with `ps.save`.** Don't use `bbox_inches="tight"`, which changes the size.
 18. **Keep the plotting script and its data** next to the figure, so that anyone can redraw it.
+
+## For posts and talks only
+
+Papers have a caption and a patient reader. Posts and talks have neither, so put more words on the chart.
+`plotting/examples/post.png` shows all of these together.
+
+19. **Use bigger text:** `ps.use(post=True)`.
+20. **Put the claim on the chart** with `ps.headline`. If your tool makes it easy, colour the key words to match the data.
+21. **Say why, next to the data.** Add a short reason beside the line or bar that matters (`ps.note`), and a dashed reference line such as chance or human performance.
+22. **Fade what matters least.** Draw minor baselines in pale grey without labels, and leave the point markers off the lines (`markers=False`).
 
 ## Final check
 
