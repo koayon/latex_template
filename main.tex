@@ -1,58 +1,85 @@
 \documentclass{article} % For LaTeX2e
-\usepackage{styles/iclr2025_conference,times}
+
+% Pick the venue and the mode here. Nothing else needs to change.
+% To try another one without editing this file:
+%   make pdf VENUE=icml PAPERMODE=anon
+\providecommand{\venue}{colm}         % colm | iclr | neurips | icml
+\providecommand{\papermode}{preprint} % preprint | anon (for submission) | final (camera-ready)
+\input{styles/venue}
 
 % Optional math commands from https://github.com/goodfeli/dlbook_notation.
 \input{styles/math_commands}
 
 \usepackage[utf8]{inputenc} % allow utf-8 input
 \usepackage[T1]{fontenc}    % use 8-bit T1 fonts
-% \usepackage{hyperref}       % hyperlinks
-% \usepackage{url}            % simple URL typesetting
-\usepackage{booktabs}       % professional-quality tables
-\usepackage{amsfonts}       % blackboard math symbols
-\usepackage{nicefrac}       % compact symbols for 1/2, etc.
 \usepackage{microtype}      % microtypography
-\usepackage{graphicx}
-\usepackage{natbib}
-\usepackage{doi}
-\usepackage{amssymb}
-% Sandy added
-% \usepackage{todonotes}
 \usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsfonts}       % blackboard math symbols
+\usepackage{mathtools}
+\usepackage{nicefrac}       % compact symbols for 1/2, etc.
+
+% Figures and tables
+\usepackage{graphicx}
+\usepackage{float}          % [H] puts a figure exactly where it is in the source
+\usepackage{subcaption}     % side-by-side panels with (a)/(b) captions
+\usepackage{booktabs}       % professional-quality tables
+\usepackage{array}
+\usepackage{makecell}       % stacked column headers: \makecell{Mean\\score}
+\usepackage{xcolor}         % loaded with [table] by styles/venue.tex, for \cellcolor
+\usepackage{pifont}         % table icons
+
+% Lists, boxes and algorithms
+\usepackage{enumitem}       % tight lists: \begin{enumerate}[itemsep=0pt]
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{fvextra}        % verbatim text that wraps, for prompts
+\ifdefstring{\venue}{icml}{}{% ICML loads its own algorithm package, with \STATE for \State
+  \usepackage{algorithm}
+  \usepackage{algpseudocode}
+}
+
+% Structure
+\usepackage{natbib}
 \usepackage{appendix}
-\usepackage{titletoc}         % partial table of contents for appendix
-\usepackage{algorithm}
-\usepackage{algpseudocode}
+\usepackage{titletoc}       % partial table of contents for appendix
 \usepackage{import}
-\usepackage{cleveref}
-\usepackage{hyperref}
+
+% Links. The order matters: hyperref first (styles/venue.tex loads it), cleveref last.
 \usepackage{url}
+\usepackage{xurl}           % long URLs in the references can break anywhere
+\usepackage{doi}
+\usepackage[capitalize,noabbrev]{cleveref} % prints "Figure 1" and "Appendix A.1"
+\definecolor{darkblue}{rgb}{0, 0, 0.5}
+\hypersetup{colorlinks=true, citecolor=darkblue, linkcolor=darkblue, urlcolor=darkblue}
 
 \title{ENTER TITLE HERE}
+% For a subtitle: \title{Main Title \\ {\large Subtitle}}
 % Title is important - it should be clear, snappy and informative.
 % Make it SEO-friendly; include whatever people might search for when
 % vaguely looking for your paper.
 
-\author{{\hspace{1mm}Kola Ayonrinde} \\
+% Authors are hidden automatically when \papermode is anon.
+% ICML ignores this block: use paper_sections/0__icml_title.tex instead.
+\author{%
+  Kola Ayonrinde \\
   UK AI Security Institute \\
   \texttt{koayon@gmail.com} \\
   % \And
-  % ...
+  % Second Author \\
+  % Affiliation \\
+  % \texttt{second@example.org} \\
+  %
+  % For equal contribution, write
+  %   First Author\thanks{Equal contribution.} and Second Author\footnotemark[1]
 }
 
-% Authors must not appear in the submitted version. They should be hidden
-% as long as the \iclrfinalcopy macro remains commented out below.
-% Non-anonymous submissions will be rejected without review.
-
 \import{paper_sections/}{0__macros.tex}
+\import{paper_sections/}{0__box_styles.tex}
 
 % Always pay attention to LaTeX warning lest they get out of hand later.
 
-\iclrfinalcopy % Uncomment for camera-ready version, but NOT for submission.
 \begin{document}
-
-\maketitle
-% \thispagestyle{fancy}
 
 % use \emph{} for emphasis not \textit
 
@@ -68,6 +95,9 @@
 % INTRODUCTORY SECTIONS
 
 \import{paper_sections/}{0_abstract.tex}
+
+% Move this above the abstract, or into the introduction, if it works better there.
+\import{paper_sections/}{0__hook_figure.tex}
 
 \section{Introduction}
 \label{sec:intro}
@@ -85,18 +115,16 @@
 
 % EMPIRICAL SECTIONS
 
-
 \section{Experimental Setup}
-\label{setup}
+\label{sec:setup}
 \import{paper_sections/}{4_experimental_setup.tex}
 
 \section{Results}
 \label{sec:results}
 \import{paper_sections/}{5_results.tex}
 
-
 \section{Discussion}
-\label{discussion}
+\label{sec:discussion}
 \import{paper_sections/}{6_discussion.tex}
 
 % CONCLUDING SECTIONS
@@ -106,22 +134,35 @@
 \import{paper_sections/}{7_related_work.tex}
 
 \section{Conclusion}
-\label{conclusion}
+\label{sec:conclusion}
 \import{paper_sections/}{8_conclusion.tex}
 
-% \hypertarget{acknowledgments}{%
-% \subsubsection*{Acknowledgments}\label{acknowledgments}}
-% \import{paper_sections/}{acknowledgements.tex}
+% Acknowledgements are left out automatically when \papermode is anon.
+\ifanon\else
+\subsubsection*{Acknowledgements}
+\import{paper_sections/}{acknowledgements.tex}
+\fi
 
-\newpage
+% Some venues ask for these statements.
+% \subsubsection*{Impact Statement}
+% \import{paper_sections/}{impact_statement.tex}
+% \subsubsection*{Use of Generative AI}
+% \import{paper_sections/}{llm_use_disclosure.tex}
+
+\clearpage
 
 \bibliography{references}
-\bibliographystyle{styles/iclr2025_conference}
+\bibliographystyle{\venuebst}
 
 % APPENDICES
 
-\newpage
+\clearpage
 \appendix % This command starts the appendix section
+
+% References to anything below print "Appendix A" or "Appendix A.1".
+\crefalias{section}{appendix}
+\crefalias{subsection}{appendix}
+\crefalias{subsubsection}{appendix}
 
 % Mini table of contents for the appendix
 \section*{Appendices}
@@ -131,14 +172,16 @@
   \startcontents[appendix]
   \printcontents[appendix]{}{1}{\setcounter{tocdepth}{1}}
 }
-\newpage
+\clearpage
 
-\crefname{appendix}{appendix}{appendices}
-\Crefname{appendix}{Appendix}{Appendices}
-\crefalias{section}{appendix}
+% One file per appendix, named after its content. LaTeX assigns the letters.
 
-\section{Appendix 1}
-\label{appendix1}
+\section{Additional Results}
+\label{app:additional_results}
 \import{paper_appendix_sections/}{A_appendix_1.tex}
+
+% \section{Prompts}
+% \label{app:prompts}
+% \import{paper_appendix_sections/}{prompts.tex}
 
 \end{document}
