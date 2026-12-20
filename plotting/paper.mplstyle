@@ -1,0 +1,46 @@
+# Sizes are in points at the printed size, so make figures at the size that they will be printed.
+
+font.size: 8
+axes.titlesize: 8
+axes.labelsize: 8
+xtick.labelsize: 7.5
+ytick.labelsize: 7.5
+legend.fontsize: 7.5
+
+text.color: 262626
+axes.labelcolor: 262626
+axes.titlecolor: 262626
+xtick.labelcolor: 404040
+ytick.labelcolor: 404040
+
+# Only the bottom axis line, with faint horizontal gridlines behind the data
+axes.spines.top: False
+axes.spines.right: False
+axes.spines.left: False
+axes.edgecolor: 8C8C8C
+axes.linewidth: 0.6
+axes.grid: True
+axes.grid.axis: y
+axes.axisbelow: True
+grid.color: E6E6E6
+grid.linewidth: 0.5
+xtick.color: 8C8C8C
+xtick.major.size: 2.5
+xtick.major.width: 0.6
+ytick.major.size: 0
+
+lines.linewidth: 1.2
+lines.markersize: 3.5
+lines.solid_capstyle: round
+errorbar.capsize: 2
+legend.frameon: False
+axes.titlelocation: left
+axes.titleweight: bold
+
+# The Okabe-Ito palette, as in paper_sections/0__macros.tex
+axes.prop_cycle: cycler('color', ['0072B2', 'D55E00', '009E73', 'E69F00', '4D4D4D'])
+image.cmap: Blues
+
+figure.dpi: 200
+savefig.dpi: 300
+pdf.fonttype: 42
