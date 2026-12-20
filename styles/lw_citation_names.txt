@@ -1,0 +1,10 @@
+# Citations that follow the name of the cited work, e.g. "Method X \citep{...}".
+# `make lw_md` (styles/lw.lua) replaces each one with a link on the name:
+# "[Method X](url)". A prefix in the citation stays in brackets:
+# "Linear Relational Embeddings \citep[LREs;][]{...}" -> "[Linear Relational
+# Embeddings](url) (LREs)". Every other citation keeps its author-year text,
+# linked to the paper's URL (or DOI) from references.bib.
+#
+# One line per name: <bib key> <TAB> <the text just before the citation>, with
+# the words to link in [brackets] (no brackets: link all of it). Only a
+# citation of that single key, written right after that text, is replaced.
