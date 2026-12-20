@@ -1,0 +1,15 @@
+% The hook figure is the first thing that most readers look at.
+% It has its own file so that you can move it above or below the abstract in main.tex.
+
+% [H] puts a figure exactly where it is in the source.
+% For two-column styles such as ICML, use [ht] instead,
+% or \begin{figure*}[t] for a figure that spans both columns.
+\begin{figure}[H]
+  \centering
+  % If you want to frame the image, wrap \includegraphics in \fbox{...}
+  \includegraphics[width=0.55\linewidth]{assets/chart_placeholder.png}
+  \caption{\textbf{Open the caption with the claim that the figure supports.}
+    A well-designed pull/hook figure on page 1 or 2 brings the
+  reader in and conveys the central point of the paper.}
+  \label{fig:hook_figure}
+\end{figure}

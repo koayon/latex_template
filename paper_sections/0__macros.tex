@@ -1,15 +1,70 @@
 % It's generally worth making some macros for commonly used notation
 % in your paper here.
 % E.g. \newcommand{\probability}{P}
-
-\newcommand{\fix}{\marginpar{FIX}}
-\newcommand{\new}{\marginpar{NEW}}
-
-\newcommand{\x}{\mathbf{x}}
-\newcommand{\z}{\mathbf{z}}
-
+%
 % Adding aliases here helps you to be consistent with notation and to
 % see all the notation
 % that you use in the paper at a glance.
 % This is especially useful if you refactor notation for the paper
 % across multiple files!
+
+% DRAFTING MARKS
+% These are red in the PDF. Run `make todos` to list them before you submit.
+
+\newcommand{\todo}[1]{\textcolor{red}{[TODO:\ #1]}}
+\newcommand{\placeholder}[1]{\textcolor{red}{#1}} % e.g. \placeholder{X\%}
+\newcommand{\citeneeded}[1][?]{\textcolor{red}{[CITE #1]}} % \citeneeded{} or \citeneeded[Smith 2024]
+
+\newcommand{\fix}{\marginpar{FIX}}
+\newcommand{\new}{\marginpar{NEW}}
+
+% MATHS
+% styles/math_commands.tex already defines \R, \E, \argmin, \argmax, \KL, \Var and \softmax.
+% It also defines a bold symbol for every letter:
+%   \vx for the vector x (\va to \vz), and \mX for the matrix X (\mA to \mZ).
+
+\newcommand{\MX}{\mX} % matrix X
+\newcommand{\x}{\vx}  % vector x
+\newcommand{\z}{\vz}  % vector z
+
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\diff}{\mathrm{d}}                 % \int f(t) \diff t
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert} % \norm{x}, or \norm*{x} to auto-size
+\newcommand{\lzero}[1]{\norm{#1}_0}
+
+% Interpretability notation: uncomment for SAE papers.
+% \newcommand{\Wenc}{\mW_{\text{enc}}}
+% \newcommand{\Wdec}{\mW_{\text{dec}}}
+% \newcommand{\bpre}{\vb_{\text{pre}}}
+% \newcommand{\benc}{\vb_{\text{enc}}}
+% \newcommand{\xhat}{\hat{\vx}}
+% \DeclareMathOperator{\Enc}{Enc}
+% \DeclareMathOperator{\Dec}{Dec}
+
+% COLOURS
+% The Okabe-Ito palette is safe for colour-blind readers.
+% Give each key idea one colour and one macro, then use that macro in the text,
+% equations, tables and captions, and the same colour in the figures.
+
+\definecolor{cbBlue}{HTML}{0072B2}
+\definecolor{cbOrange}{HTML}{E69F00}
+\definecolor{cbGreen}{HTML}{009E73}
+\definecolor{cbVermillion}{HTML}{D55E00}
+\newcommand{\colA}[1]{\textcolor{cbBlue}{#1}} % rename these, e.g. \colOurs
+\newcommand{\colB}[1]{\textcolor{cbVermillion}{#1}}
+
+% TABLE ICONS
+% The shapes differ as well as the colours, so they survive greyscale printing.
+
+\newcommand{\greencheck}{\textcolor{green!50!black}{\ding{51}}}
+\newcommand{\orangecircle}{\textcolor{orange}{\ding{108}}}
+\newcommand{\redcross}{\textcolor{red}{\ding{55}}}
+\newcommand{\staricon}{\textcolor{yellow!80!black}{\ding{72}}}
+
+% QUOTES
+
+% \epigraphquote{Quote}{Author}
+\newcommand{\epigraphquote}[2]{%
+  \begin{quote}
+    {\itshape ``#1''\/}\par\raggedleft --- #2
+\end{quote}}
