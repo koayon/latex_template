@@ -1,0 +1,5 @@
+# One clause per line (see the README), so never rewrap
+wrap = false
+
+# Leave prompt and transcript boxes exactly as typed
+verbatims = ["systemprompt", "userprompt", "agentoutput", "toolcall", "toolresult"]
