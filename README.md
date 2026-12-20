@@ -12,7 +12,7 @@ We also provide some opinionated guidelines for how to arrange and conceptualise
 
 The `helpers/` folder contains a series of `.md` files to use before you start writing your paper - detailing the key point, outline and raw notes.
 
-See [usage.md](usage.md) for how to use the template: choosing a venue, the `make` commands, the macros and boxes, and reviewing your paper with Claude.
+See [usage.md](usage.md) for how to use the template: choosing a venue, the `make` commands, the macros and boxes, a matching chart style, and reviewing your paper with Claude.
 
 This template should help you effectively and efficiently achieve narrative structure, clarity and coherence.
 Ideally you'd also like your paper to be beautiful, creative, empirically/theoretically groundbreaking and containing elegant rhetorical flourishes.
@@ -250,6 +250,8 @@ Remove everything from the paper except the title, abstract and figures -
 how understandable is the story of the paper just from this?
 Ideally this is enough to get across all the key contributions of your paper.
 If not, iterate.
+
+The `plotting/` folder has a matplotlib style that matches this template and a [checklist](plotting/PLOTTING.md) for cleaning up charts.
 
 <!-- TODO: Add Evzen notes here -->
 

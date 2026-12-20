@@ -124,8 +124,8 @@ wordcount:
 		|| echo "texcount not found — install with: sudo tlmgr install texcount"
 
 todos:
-	@grep -rnE '\\(todo|placeholder|citeneeded)|\[CITE|TODO' $(MAIN) paper_sections paper_appendix_sections \
-		| grep -v '0__macros.tex' || echo "None left."
+	@grep -rnE '\\(todo|placeholder|figplaceholder|citeneeded)|\[CITE|TODO' $(MAIN) paper_sections paper_appendix_sections \
+		| grep -vE '0__macros.tex|: *%.*\\(todo|placeholder|figplaceholder|citeneeded)' || echo "None left."
 
 format:
 	@echo "Formatting all .tex files with tex-fmt..."

@@ -62,7 +62,11 @@
   \newcommand{\venuebst}{plainnat}
 }{}
 
-% ICML is two-column and has its own title block: see paper_sections/0__icml_title.tex
+% ICML is two-column and lists authors in its own format, which \icmlauthors in
+% main.tex provides. The other venues ignore \icmlauthors.
+\newcommand{\icmlauthors}[1]{\def\venueicmlauthors{#1}}
+
+\makeatletter
 \ifdefstring{\venue}{icml}{%
   \ifanon
     \usepackage{styles/icml2026}
@@ -74,7 +78,16 @@
     }
   \fi
   \newcommand{\venuebst}{styles/icml2026}
+  % So that main.tex can use \maketitle for every venue
+  \renewcommand{\maketitle}{%
+    \twocolumn[%
+      \icmltitle{\@title}%
+      \begin{icmlauthorlist}\venueicmlauthors\end{icmlauthorlist}%
+      \vskip 0.3in
+    ]%
+    \printAffiliationsAndNotice{\ifcsname @icmlsymbolequal\endcsname\icmlEqualContribution\fi}}
 }{}
+\makeatother
 
 \let\addcontentsline\venueaddcontentsline
 

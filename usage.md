@@ -11,7 +11,7 @@ The template uses the COLM 2026 style by default. Change two lines at the top of
 
 These set the style, fonts, page header, line numbers, anonymity and bibliography style together, and hide the acknowledgements when the paper is anonymous.
 To try another venue without editing the file, run `make pdf VENUE=icml PAPERMODE=anon`.
-ICML has its own title block, in `paper_sections/0__icml_title.tex`.
+ICML has its own author format, so fill in `\icmlauthors` in `main.tex` as well if you submit there.
 Check the venue's current author kit before you submit, because the style files here may be out of date.
 
 Figures use `[H]`, which puts them exactly where they are in the source. For two-column styles such as ICML, use `[ht]` instead.
@@ -36,10 +36,34 @@ Figures use `[H]`, which puts them exactly where they are in the source. For two
 
 ## Macros and Boxes
 
-- `paper_sections/0__macros.tex`: notation, placeholders (`\todo`, `\placeholder`, `\citeneeded`), a colour-blind-safe palette, table icons and a pull quote.
+- `paper_sections/0__macros.tex`: notation, placeholders (`\todo`, `\placeholder`, `\citeneeded`, `\figplaceholder`), a colour-blind-safe palette, table icons, token highlighting (`\tok`) and a pull quote.
 - `paper_sections/0__box_styles.tex`: callout boxes, and boxes for prompts and agent transcripts. Keep real prompts in `prompts/` and load them with `\promptfile`.
 
 Write vectors as `\vx` and matrices as `\mX`. Both exist for every letter.
+
+Some parts are commented out until you need them:
+
+- In `main.tex`: a TL;DR, an impact statement, a statement on AI use, and appendices for hyperparameters and prompts.
+- In `3_methods.tex`: equations that colour what your method changes.
+- In `5_results.tex`: side-by-side panels, and a larger results table with grouped rows and columns.
+
+## Charts
+
+`plotting/` is a matplotlib style that matches the paper: the same font, text size and colours.
+Copy the whole folder into your coding repo, so that your plotting scripts can import it.
+
+```python
+import paper_style as ps  # or: from plotting import paper_style as ps
+
+ps.use()  # ps.use("times") for ICLR, NeurIPS and ICML
+fig, ax = ps.figure(ps.HALF)
+ps.bars(ax, ["Baseline", "Ours"], [35.7, 55.2], errors=[4.1, 3.8], highlight="Ours")
+ps.ylabel(ax, "Accuracy (%)")
+ps.save(fig, "figures/accuracy")
+```
+
+Include the PDF without a width, `\includegraphics{figures/accuracy.pdf}`, so that the text prints at the size you set.
+`plotting/PLOTTING.md` is a checklist for cleaning up charts, which you can also give to Claude. `plotting/examples/` shows what the style looks like.
 
 ## Splitting a Long Section
 

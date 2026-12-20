@@ -60,7 +60,6 @@
 % vaguely looking for your paper.
 
 % Authors are hidden automatically when \papermode is anon.
-% ICML ignores this block: use paper_sections/0__icml_title.tex instead.
 \author{%
   Kola Ayonrinde \\
   UK AI Security Institute \\
@@ -74,12 +73,25 @@
   %   First Author\thanks{Equal contribution.} and Second Author\footnotemark[1]
 }
 
+% Only ICML uses this block, because it has its own author format.
+\icmlauthors{%
+  \icmltitlerunning{SHORT TITLE FOR THE PAGE HEADER}
+  \icmlauthor{Kola Ayonrinde}{aisi}
+  \icmlaffiliation{aisi}{UK AI Security Institute}
+  \icmlcorrespondingauthor{Kola Ayonrinde}{koayon@gmail.com}
+  \icmlkeywords{Keyword, Keyword}
+  % For equal contribution, add \icmlsetsymbol{equal}{*}
+  % and write \icmlauthor{Name}{equal,aisi}
+}
+
 \import{paper_sections/}{0__macros.tex}
 \import{paper_sections/}{0__box_styles.tex}
 
 % Always pay attention to LaTeX warning lest they get out of hand later.
 
 \begin{document}
+
+\maketitle
 
 % use \emph{} for emphasis not \textit
 
@@ -93,6 +105,9 @@
 % If the answer is no, then update until this is true.
 
 % INTRODUCTORY SECTIONS
+
+% A TL;DR for preprints and blog posts. Conferences don't usually expect one.
+% \import{paper_sections/}{0__tldr.tex}
 
 \import{paper_sections/}{0_abstract.tex}
 
@@ -179,6 +194,10 @@
 \section{Additional Results}
 \label{app:additional_results}
 \import{paper_appendix_sections/}{A_appendix_1.tex}
+
+% \section{Hyperparameters}
+% \label{app:hyperparameters}
+% \import{paper_appendix_sections/}{hyperparameters.tex}
 
 % \section{Prompts}
 % \label{app:prompts}

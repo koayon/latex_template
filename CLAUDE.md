@@ -6,6 +6,7 @@ This repo is built from a LaTeX template for empirical ML papers. The writing gu
 
 - `README.md`: the paper timeline, "General Writing Advice", "Reader Experience", "Figures and Charts" (including the figures test) and the pre-submission checklist.
 - `usage.md`: how the template works: venues, `make` commands, macros and boxes.
+- `plotting/PLOTTING.md`: the checklist for charts, with the style in `plotting/paper_style.py`.
 - `notes/reviewing_doc.md` and `assets/reviewing_pyramid.png`: how papers are reviewed. Structural reviews cover thesis → contributions → story → structure → soundness; polishing reviews cover clarity → beauty.
 - `notes/cheatsheet.md`: a condensed ML paper-writing guide covering structure, evidence, style and LaTeX practice.
 - `notes/abstract.md`, `notes/intro.md`, `notes/visuals.md`, `notes/parts_of_paper.md`, `notes/writing_slow_process.md`: guidance on specific parts of the paper.
