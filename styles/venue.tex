@@ -1,0 +1,102 @@
+% Sets the style, fonts, page header, anonymity, line numbers and bibliography
+% style for a venue. Choose \venue and \papermode at the top of main.tex.
+%
+% If you add a venue: put its .sty and .bst in styles/ and copy a block below.
+% Keep venue files in styles/, because the makefile and hooks only know that folder.
+
+\usepackage{etoolbox}
+\newif\ifanon
+\ifdefstring{\papermode}{anon}{\anontrue}{\anonfalse}
+
+\PassOptionsToPackage{table}{xcolor} % before any style that loads xcolor
+\usepackage{hyperref}                % before the ICML style, or its link colours are lost
+% Most venue styles switch off \addcontentsline, which would empty the list of
+% appendices and the PDF bookmarks. Keep a copy here and restore it below.
+\let\venueaddcontentsline\addcontentsline
+
+% The header text is set here because recent versions of fancyhdr drop the one
+% that the ICLR and COLM styles set for themselves.
+
+\ifdefstring{\venue}{colm}{%
+  \ifanon
+    \usepackage[submission]{styles/colm2026_conference}
+    \usepackage{lineno}\linenumbers
+    \fancyhead[L]{Under review as a conference paper at COLM 2026}
+  \else
+    \ifdefstring{\papermode}{final}{%
+      \usepackage[final]{styles/colm2026_conference}
+      \fancyhead[L]{Published as a conference paper at COLM 2026}
+    }{%
+      \usepackage[preprint]{styles/colm2026_conference}
+      \fancyhead[L]{Preprint}
+    }
+  \fi
+  \newcommand{\venuebst}{styles/colm2026_conference}
+}{}
+
+\ifdefstring{\venue}{iclr}{%
+  \usepackage{styles/iclr2026_conference,times}
+  \ifanon
+    \fancyhead[L]{Under review as a conference paper at ICLR 2026}
+  \else
+    \iclrfinalcopy
+    \ifdefstring{\papermode}{final}{%
+      \fancyhead[L]{Published as a conference paper at ICLR 2026}
+    }{%
+      \fancyhead[L]{Preprint}
+    }
+  \fi
+  \newcommand{\venuebst}{styles/iclr2026_conference}
+}{}
+
+\ifdefstring{\venue}{neurips}{%
+  \ifanon
+    \usepackage{styles/neurips_2026}
+  \else
+    \ifdefstring{\papermode}{final}{%
+      \usepackage[main,final]{styles/neurips_2026} % "final" needs a track, here "main"
+    }{%
+      \usepackage[preprint]{styles/neurips_2026}
+    }
+  \fi
+  \newcommand{\venuebst}{plainnat}
+}{}
+
+% ICML is two-column and lists authors in its own format, which \icmlauthors in
+% main.tex provides. The other venues ignore \icmlauthors.
+\newcommand{\icmlauthors}[1]{\def\venueicmlauthors{#1}}
+
+\makeatletter
+\ifdefstring{\venue}{icml}{%
+  \ifanon
+    \usepackage{styles/icml2026}
+  \else
+    \ifdefstring{\papermode}{final}{%
+      \usepackage[accepted]{styles/icml2026}
+    }{%
+      \usepackage[preprint]{styles/icml2026}
+    }
+  \fi
+  \newcommand{\venuebst}{styles/icml2026}
+  % So that main.tex can use \maketitle for every venue
+  \renewcommand{\maketitle}{%
+    \twocolumn[%
+      \icmltitle{\@title}%
+      \begin{icmlauthorlist}\venueicmlauthors\end{icmlauthorlist}%
+      \vskip 0.3in
+    ]%
+    \printAffiliationsAndNotice{\ifcsname @icmlsymbolequal\endcsname\icmlEqualContribution\fi}}
+}{}
+\makeatother
+
+\let\addcontentsline\venueaddcontentsline
+
+% One-column preprints: [H] figures leave uneven space, so let pages end short
+% instead of stretching the gaps between paragraphs. footmisc keeps the footnotes
+% at the foot of those short pages, so use the two together.
+\ifdefstring{\papermode}{preprint}{%
+  \ifdefstring{\venue}{icml}{}{%
+    \usepackage[bottom]{footmisc}
+    \AtBeginDocument{\raggedbottom}
+  }
+}{}

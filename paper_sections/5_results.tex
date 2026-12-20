@@ -12,19 +12,36 @@
 % MAIN CHART with killer caption (ideally this caption explains the whole paper)
 % [PARAGRAPH EXPLAINING MAIN CHART]
 
-\begin{figure}[h]
+\begin{figure}[H]
   \centering
-  \begin{minipage}{0.3\linewidth}
-    \centering
-    % If you want to frame the image, uncomment the next line and
-    % comment out the original \includegraphics line
-    % \fbox{\includegraphics[width=\linewidth]{figs/figure.png}}
-    \includegraphics[width=\linewidth]{assets/chart_placeholder.png}
-  \end{minipage}
-  \caption{Figure clearly showing technical details of measurements
+  \includegraphics[width=0.3\linewidth]{assets/chart_placeholder.png}
+  \caption{\textbf{Open with the takeaway.}
+    A figure clearly showing technical details of measurements
   made by experiments.}
   \label{fig:system}
 \end{figure}
+
+% EXAMPLE: side-by-side panels
+% Make each panel at the size that it will be printed (the text is 5.5 inches wide),
+% so that the text in the figure is the same size in every panel.
+
+% \begin{figure}[H]
+%   \centering
+%   \begin{subfigure}[b]{0.48\linewidth}
+%     \includegraphics[width=\linewidth]{assets/chart_placeholder.png}
+%     \caption{}
+%     \label{fig:panel_a}
+%   \end{subfigure}\hfill
+%   \begin{subfigure}[b]{0.48\linewidth}
+%     \includegraphics[width=\linewidth]{assets/chart_placeholder.png}
+%     \caption{}
+%     \label{fig:panel_b}
+%   \end{subfigure}
+%   \caption{\textbf{One sentence with the claim that both panels support.}
+%     \textbf{(\subref*{fig:panel_a})} What the first panel shows.
+%     \textbf{(\subref*{fig:panel_b})} What the second panel shows.}
+%   \label{fig:panels}
+% \end{figure}
 
 % A set of experiments that usefully explore how good/interesting the
 % method/model/central investigation of the paper is, and which tell
@@ -40,21 +57,49 @@
 % [CORE TABLE]
 % Use booktabs style for all tables
 
-\begin{table}[ht]
+% Table captions go above the table (NeurIPS, ICLR and ICML all ask for this).
+
+\begin{table}[H]
   \centering
-  \begin{tabular}{lcccc}
+  \caption{\textbf{Open with the takeaway.} Enter caption here!}
+  \label{tab:core_table}
+  \begin{tabular}{@{}lccc@{}}
     \toprule
-    Method & Metric 1 & Metric 2  & Metric 3 \\
+    Method & Metric 1 & Metric 2 & Metric 3 \\
     \midrule
-    Baseline 1 [CITE] & 0.013 & 3.2 & \textbf{0.999} \\
-    Baseline 2 [CITE] & 0.034 & 3.4 & 0.995 \\
+    Baseline 1 \citeneeded{} & 0.013 & 3.2 & \textbf{0.999} \\
+    Baseline 2 \citeneeded{} & 0.034 & 3.4 & 0.995 \\
+    \midrule
     Method 1 (ours) & \textbf{0.011} & 3.8 & 0.999 \\
     Method 2 (ours) & 0.012 & 3.6 & 0.999 \\
     \bottomrule
   \end{tabular}
-  \caption{Enter caption here!}
-  \label{table:core_table}
 \end{table}
+
+% EXAMPLE: a larger results table, with grouped rows and columns
+% The arrows say whether higher or lower is better.
+
+% \begin{table}[H]
+%   \centering
+%   \caption{\textbf{Open with the takeaway.} Best results are in bold.}
+%   \label{tab:grouped}
+%   \begin{tabular}{@{}lcccc@{}}
+%     \toprule
+%     & \multicolumn{2}{c}{Dataset 1} & \multicolumn{2}{c}{Dataset 2} \\
+%     \cmidrule(lr){2-3} \cmidrule(l){4-5}
+%     Method & Accuracy $\uparrow$ & Loss $\downarrow$ & Accuracy $\uparrow$ & Loss $\downarrow$ \\
+%     \midrule
+%     \multicolumn{5}{@{}l}{\emph{Baselines}} \\
+%     \quad Baseline 1 & 0.71 & 0.42 & 0.64 & 0.51 \\
+%     \quad Baseline 2 & 0.74 & 0.39 & 0.66 & 0.48 \\
+%     \midrule
+%     \multicolumn{5}{@{}l}{\emph{Ablations}} \\
+%     \quad Ours without A & 0.78 & 0.35 & 0.70 & 0.44 \\
+%     \midrule
+%     \quad \colA{Ours} & \textbf{0.83} & \textbf{0.29} & \textbf{0.75} & \textbf{0.37} \\
+%     \bottomrule
+%   \end{tabular}
+% \end{table}
 
 % [PARAGRAPH EXPLAINING TABLE]
 

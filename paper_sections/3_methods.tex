@@ -21,3 +21,18 @@ Our approach is as follows\ldots
 % typically a good approach (see the Tripod paper).
 
 % End with an algorithm where possible.
+
+% EXAMPLE: colour the parts that your method changes
+% Readers can then see what is new compared with the baseline.
+% Use the same colours for those parts in the text, tables and figures.
+% In a heading, write \subsection{\texorpdfstring{\colA{Name}}{Name}},
+% which keeps the colour out of the PDF bookmarks.
+
+% \begin{subequations}
+%   \label{eq:objectives}
+%   \begin{align}
+%     \mathcal{L}_{\text{baseline}} &= \norm{\vx - \hat{\vx}}_2^2 + \lambda \norm{\vz}_1, \label{eq:baseline} \\
+%     \mathcal{L}_{\text{ours}} &= \norm{\vx - \hat{\vx}}_2^2 + \lambda \colA{\lzero{\vz}} + \colB{\alpha \mathcal{L}_{\text{aux}}}. \label{eq:ours}
+%   \end{align}
+% \end{subequations}
+% \Cref{eq:ours} replaces the \colA{sparsity penalty} and adds an \colB{auxiliary loss}.

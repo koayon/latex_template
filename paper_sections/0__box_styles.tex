@@ -1,0 +1,50 @@
+% This file only defines how the boxes look. Use them anywhere in the paper.
+
+% tex-fmt: off
+
+% CALLOUT BOXES
+% For definitions, remarks and key ideas.
+%   \begin{importantbox}[Title] ... \end{importantbox}
+% Use them sparingly: one or two per paper is usually enough.
+
+\tcbset{calloutbase/.style n args={2}{
+    enhanced, breakable,
+    colback=#1!5, colframe=#1!75!black, coltitle=black,
+    arc=2.5mm, boxrule=1pt, title={#2}, fonttitle=\bfseries,
+    attach boxed title to top left={yshift=-2.5mm, xshift=5mm},
+    boxed title style={enhanced, colback=#1!40, arc=1mm, left=3pt, right=3pt, top=1pt, bottom=1pt},
+    top=8pt, bottom=6pt, left=8pt, right=8pt,
+    before skip=0.6\baselineskip, after skip=0.6\baselineskip}}
+
+\newtcolorbox{importantbox}[1][Important Note]{calloutbase={blue}{#1}}
+\newtcolorbox{valuesbox}[1][Value]{calloutbase={purple}{#1}}
+
+% PROMPT AND TRANSCRIPT BOXES
+% For LLM and agent papers.
+% Contents print exactly as typed: braces, %, _, <<x>> and \n need no escaping.
+%   \begin{userprompt} ... \end{userprompt}
+%
+% For real prompts, keep the text in its own file in prompts/ and load it:
+%   \promptfile{blue}{System prompt}{prompts/example.txt}
+% A prompt typed inside a .tex file loses everything after a % in `make arxiv`.
+%
+% If you add a box here, also add its name to tex-fmt.toml and .chktexrc,
+% so that the formatter and linter leave its contents alone.
+
+\newtcolorbox{transcriptbox}[2]{breakable, colback=#1!5, colframe=#1!65!black,
+  title={#2}, fonttitle=\small\bfseries, boxrule=0.5pt, arc=1mm}
+\newcommand{\newtranscriptbox}[3]{% environment name, colour, title
+  \newenvironment{#1}
+    {\VerbatimEnvironment
+     \begin{transcriptbox}{#2}{#3}%
+     \begin{Verbatim}[breaklines, breakanywhere, breaksymbolleft={}, fontsize=\small]}
+    {\end{Verbatim}\end{transcriptbox}}}
+\newtranscriptbox{systemprompt}{blue}{System prompt}
+\newtranscriptbox{userprompt}{green}{User}
+\newtranscriptbox{agentoutput}{orange}{Agent}
+\newtranscriptbox{toolcall}{purple}{Tool call}
+\newtranscriptbox{toolresult}{gray}{Tool result}
+\newcommand{\promptfile}[3]{\begin{transcriptbox}{#1}{#2}%
+  \VerbatimInput[breaklines, breaksymbolleft={}, fontsize=\small]{#3}\end{transcriptbox}}
+
+% tex-fmt: on

@@ -1,6 +1,6 @@
 # LaTeX Template for Empirical ML/AI Safety Papers
 
-[Template by Kola Ayonrinde.] 
+[Template by Kola Ayonrinde.]
 
 If you use this project please star the repo and add it to the Acknowledgements in your paper so that I can track the impact of this repo.
 
@@ -12,6 +12,8 @@ We also provide some opinionated guidelines for how to arrange and conceptualise
 
 The `helpers/` folder contains a series of `.md` files to use before you start writing your paper - detailing the key point, outline and raw notes.
 
+See [usage.md](usage.md) for how to use the template: choosing a venue, the `make` commands, the macros and boxes, a matching chart style, and reviewing your paper with Claude.
+
 This template should help you effectively and efficiently achieve narrative structure, clarity and coherence.
 Ideally you'd also like your paper to be beautiful, creative, empirically/theoretically groundbreaking and containing elegant rhetorical flourishes.
 We will not necessarily help with those last points and occasionally for very creative works, you might want to break some of the guidelines we suggest.
@@ -21,7 +23,6 @@ Being mentored by a great researcher is probably the best way to learn how to wr
 
 - [About](#about)
 - [Table of Contents](#table-of-contents)
-- [Usage](#usage)
 - [To Watch](#to-watch)
 - [Tips for the Writing Process](#tips-for-the-writing-process)
   - [Paper Timeline](#paper-timeline)
@@ -29,16 +30,13 @@ Being mentored by a great researcher is probably the best way to learn how to wr
 - [Structure](#structure)
 - [Writing Papers with GitHub](#writing-papers-with-github)
 - [General Writing Advice](#general-writing-advice)
+- [Reader Experience](#reader-experience)
 - [Checklist](#checklist)
 - [Arxiv Submissions](#arxiv-submissions)
 - [Figures and Charts](#figures-and-charts)
 - [Acknowledgements](#acknowledgements)
 - [Reference Papers](#reference-papers)
 - [Contributions](#contributions)
-
-## Usage
-
-This project is a template so you can use it to start your own paper with GitHub's template feature (at the top right of screen).
 
 <!-- > [!IMPORTANT]
 > This is important! -->
@@ -113,7 +111,7 @@ driving things forward, managing the project, keeping all the tasks in their hea
 
 ## Structure
 
-See `notes/parts_of_paper.md` for a detailed breakdown of the parts of a paper and where to focus your time.
+See `notes/writing_slow_process.md` for how a paper comes together, and `notes/parts_of_paper.md` for a detailed breakdown of the parts of a paper and where to focus your time.
 
 ![structure](notes/paper_structure.png)
 
@@ -170,9 +168,9 @@ Write drunk, edit sober.
 
 Ensure that there are no "this", "that", "these" where it's not clear what "this" refers to (the "naked this"). Similarly for "those" and "it".
 
-Use figures, colour and formatting to clarify and to highlight your core points. Put an eye-catching figure on the first page and avoid having multiple pages in a row without any figures or charts. 
+Use figures, colour and formatting to clarify and to highlight your core points. Put an eye-catching figure on the first page and avoid having multiple pages in a row without any figures or charts.
 Other formatting elemenets that can break up paragraphs include tables, colour, bulleted/numbered lists and pull quotes/boxes.
-Bolding and italics should be used sparingly. 
+Bolding and italics should be used sparingly.
 
 Use "A therefore B" syllogisms when you can - laying out the logic explicitly is often helpful for readers.
 
@@ -193,19 +191,19 @@ You want to ensure that they take away the *right* 5 words.
 
 When you've written a section, read it back over and ask "what was I trying to say here?" Then write that down instead.
 
-Make something **you** would [**actually**](https://dynomight.substack.com/p/writing-advice) like to read. 
+Make something **you** would [**actually**](https://dynomight.substack.com/p/writing-advice) like to read.
 Consider how many papers that you study deeply and read all the way through compared to the total
-number of papers that appear on arxiv every day or are presented at an ML conference. 
+number of papers that appear on arxiv every day or are presented at an ML conference.
 You should only put your research out if you (when you're being very honest with yourself)
-would wholeheartedly endorse people reading the whole thing. 
+would wholeheartedly endorse people reading the whole thing.
 
 ## Reader Experience
 
-Research papers aim to change a reader's mind on something of importance and action-relevance. 
+Research papers aim to change a reader's mind on something of importance and action-relevance.
 All of your writing should be in service of getting your ideas to the people that your audience in a way that they will understand.
 
 In the same way that businesses can only be successful if they care about their customers, papers can only be successful if they care deeply about their readers. You should be reader-obssessed.
-Think carefully about the reader experience: 
+Think carefully about the reader experience:
 - Meet readers where they're at when they arrive at your paper
 - Guide your readers through the paper and reduce the learning curve as much as possible
 - Say exactly what you mean: don't make readers have to study the tea leaves to get your point
@@ -225,12 +223,11 @@ Here's a checklist of checks before you submit your paper to a conference, works
 
 When submitting your paper to arXiv remember that everything in the .tex files
 will be made publicly available, even if not visible in the pdf, for example any comments that you have.
-To ensure that you strip out any comments that might not be for public consumption you can use the following:
+To strip out any comments that might not be for public consumption:
 
-- Run the command: `latexpand submission.tex > stripped.tex`
-- Extract your work into a new folder with just the necessary files:
-  - `stripped.tex`, `references.bib`, style files and assets files.
-- Submit this folder to arxiv
+- Run `make arxiv`. It puts the whole paper in one `.tex` file without comments, copies only the files that the paper uses, and checks that the result compiles.
+- Read the list of files that it prints, to check that nothing private is in there.
+- Upload `arxiv.tar.gz` to arxiv
 - (If necessary, get an arxiv sponsor)
 - Then wait for your paper to appear online! 🎉
 
@@ -253,6 +250,8 @@ Remove everything from the paper except the title, abstract and figures -
 how understandable is the story of the paper just from this?
 Ideally this is enough to get across all the key contributions of your paper.
 If not, iterate.
+
+The `plotting/` folder has a matplotlib style that matches this template and a [checklist](plotting/PLOTTING.md) for cleaning up charts.
 
 <!-- TODO: Add Evzen notes here -->
 

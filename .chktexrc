@@ -8,24 +8,26 @@
 # 24 – Delete this space to maintain correct pagereferences
 # 36 – Vertical rules in tables (we use booktabs but legacy tables OK)
 # 44 – User Regex (reserved for our custom checks below)
+# 48 – No match found for `command' (false positive for titletoc's \startcontents)
 CmdLine {
-    -n1 -n3 -n8 -n24 -n36
+    -n1 -n3 -n8 -n24 -n36 -n48
 }
 
-# ── Typographic / anti-pattern checks via UserWarn regexes ────────────
-# Each UserWarn regex triggers warning 44. ChkTeX prints the matched text
+# ── Typographic / anti-pattern checks via UserWarnRegex ────────────
+# Each UserWarnRegex pattern triggers warning 44. ChkTeX prints the matched text
 # as the message, so the patterns are self-documenting.
 
 # Prefer \emph over \textit for semantic emphasis
-# "et al" without a period
+# Bare \cite: say \citet or \citep
 # Deprecated {tt} environment
-UserWarn {
+UserWarnRegex {
     \\textit\{
     \\begin\{tt\}
+    \\cite[^a-z]
 }
 
 # ── Environments we know about (suppress false "not matched" warnings) ─
-VerbEnvir { lstlisting,minted,verbatim,Verbatim,algorithmic }
+VerbEnvir { lstlisting,minted,verbatim,Verbatim,algorithmic,systemprompt,userprompt,agentoutput,toolcall,toolresult }
 
 # ── Additional silent commands (first arg is not prose) ────────────────
 # Prevents false positives on commands whose arguments are labels/keys

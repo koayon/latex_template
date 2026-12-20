@@ -1,0 +1,7 @@
+Paper Pagella is TeX Gyre Pagella (the font of the COLM style) converted from OpenType to TrueType.
+Matplotlib embeds the original .otf files incorrectly in PDFs. The letter shapes are unchanged apart from the conversion.
+
+Original: TeX Gyre Pagella by GUST, the Polish TeX Users Group, https://www.gust.org.pl/projects/e-foundry/tex-gyre
+Licence: GUST-FONT-LICENSE.txt
+
+Files: PaperPagella-Regular.ttf, PaperPagella-Italic.ttf, PaperPagella-Bold.ttf
