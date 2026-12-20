@@ -313,3 +313,15 @@ diff.pdf
 arxiv.tar.gz
 .qodo
 .DS_Store
+scratch.txt
+
+# Source snapshots that the review skills save next to each report
+reviews/*/.snapshots/
+
+# Built by `make md` and `make lw_md`
+main.md
+main_lw.md
+lw_figures/
+
+# Personal Claude Code settings
+.claude/settings.local.json
