@@ -12,16 +12,11 @@
 % MAIN CHART with killer caption (ideally this caption explains the whole paper)
 % [PARAGRAPH EXPLAINING MAIN CHART]
 
-\begin{figure}[h]
+\begin{figure}[H]
   \centering
-  \begin{minipage}{0.3\linewidth}
-    \centering
-    % If you want to frame the image, uncomment the next line and
-    % comment out the original \includegraphics line
-    % \fbox{\includegraphics[width=\linewidth]{figs/figure.png}}
-    \includegraphics[width=\linewidth]{assets/chart_placeholder.png}
-  \end{minipage}
-  \caption{Figure clearly showing technical details of measurements
+  \includegraphics[width=0.3\linewidth]{assets/chart_placeholder.png}
+  \caption{\textbf{Open with the takeaway.}
+    A figure clearly showing technical details of measurements
   made by experiments.}
   \label{fig:system}
 \end{figure}
@@ -40,20 +35,23 @@
 % [CORE TABLE]
 % Use booktabs style for all tables
 
-\begin{table}[ht]
+% Table captions go above the table (NeurIPS, ICLR and ICML all ask for this).
+
+\begin{table}[H]
   \centering
-  \begin{tabular}{lcccc}
+  \caption{\textbf{Open with the takeaway.} Enter caption here!}
+  \label{tab:core_table}
+  \begin{tabular}{@{}lccc@{}}
     \toprule
-    Method & Metric 1 & Metric 2  & Metric 3 \\
+    Method & Metric 1 & Metric 2 & Metric 3 \\
     \midrule
-    Baseline 1 [CITE] & 0.013 & 3.2 & \textbf{0.999} \\
-    Baseline 2 [CITE] & 0.034 & 3.4 & 0.995 \\
+    Baseline 1 \citeneeded{} & 0.013 & 3.2 & \textbf{0.999} \\
+    Baseline 2 \citeneeded{} & 0.034 & 3.4 & 0.995 \\
+    \midrule
     Method 1 (ours) & \textbf{0.011} & 3.8 & 0.999 \\
     Method 2 (ours) & 0.012 & 3.6 & 0.999 \\
     \bottomrule
   \end{tabular}
-  \caption{Enter caption here!}
-  \label{table:core_table}
 \end{table}
 
 % [PARAGRAPH EXPLAINING TABLE]

@@ -36,37 +36,20 @@
 % EXPLAINING THE PROBLEM, WHY IT MATTERS AND THE SOLUTION
 % THE KEY FIGURE
 
-\begin{figure}[h]
-  \centering
-  \begin{minipage}{0.55\linewidth}
-    \centering
-    % If you want to frame the image, uncomment the next line and
-    % comment out the original \includegraphics line
-    % \fbox{\includegraphics[width=\linewidth]{assets/chart_placeholder.png}}
-    \includegraphics[width=\linewidth]{assets/chart_placeholder.png}
-  \end{minipage}
-  \caption{Well-designed pull/hook figure on page 1 or 2 to bring the
-  reader in and convey the central point of the paper}
-  \label{fig:hook_figure}
-\end{figure}
+% The key figure lives in 0__hook_figure.tex. Refer to it here as \Cref{fig:hook_figure}.
 
 % It's often nice to introduce a running example here which
 
-\subsection{Summary of Contributions}
-\label{contributionsummary}
-% - tell the reader why they should care about a paper right away,
-% possibly even doing it explicitly
+% Tell the reader why they should care about a paper right away,
+% possibly even doing it explicitly.
+% End each contribution with a link to the section that supports it.
 
+\paragraph{Contributions.}
 Our contributions are as follows:
 
-\begin{itemize}
-    %\tightlist
-  \item
-    Contribution 1
-
-  \item
-    Contribution 2
-
+\begin{itemize}[itemsep=0pt]
+  \item Contribution 1 (\Cref{sec:methods})
+  \item Contribution 2 (\Cref{sec:results})
 \end{itemize}
 
 % IMPORTANCE: ...
@@ -86,10 +69,5 @@ Our contributions are as follows:
 % you took to get there.
 
 We open-source a reference implementation for the community at [REDACTED].
-
-The remainder of this paper is organized as follows: In
-\textit{Section 2}, \ldots
-
-% LINKS ABOVE to the rest of the paper section
 
 % If you don't have someone's attention by now, you've lost them.
