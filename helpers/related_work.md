@@ -4,6 +4,17 @@ When compiling the Related Work section, you should think of broad categories of
 
 This file is structured by sections where you might be papers.
 
+## Highly Relevant Papers
+
+<!-- The 2-5 core papers that you're building from or most need to differentiate yourself from. -->
+
+1. [Paper Title] [Authors]
+   1. What is their main contribution as it relates to this work?
+   2. How are you contrasting to this work?
+   3. [Optional] Other reasons that you like the paper
+   4. [Optional] Where should this be cited in the paper? e.g. Background, Intro, Related Work, Discussion etc.
+2. ...
+
 ## Subfields That Work Is Related To
 
 - Area 1
