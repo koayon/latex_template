@@ -325,3 +325,6 @@ lw_figures/
 
 # Personal Claude Code settings
 .claude/settings.local.json
+
+# Python
+__pycache__/

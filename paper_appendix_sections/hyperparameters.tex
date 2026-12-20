@@ -1,0 +1,26 @@
+% Give enough detail here for someone to reproduce every run.
+
+\begin{table}[H]
+  \centering
+  \caption{\textbf{Hyperparameters and compute for the main experiments.}}
+  \label{tab:hyperparameters}
+  \small
+  \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.62\linewidth}@{}}
+    \toprule
+    Hyperparameter & Value \\
+    \midrule
+    \multicolumn{2}{@{}l}{\emph{Data}} \\
+    \quad Dataset & Name, version and split \\
+    \quad Examples & 10,000 \\
+    \midrule
+    \multicolumn{2}{@{}l}{\emph{Training}} \\
+    \quad Optimiser & Adam, learning rate $3 \times 10^{-4}$, with linear warm-up for the first 1,000 steps and cosine decay after that \\
+    \quad Batch size & 64 \\
+    \quad Seeds & 5 \\
+    \midrule
+    \multicolumn{2}{@{}l}{\emph{Compute}} \\
+    \quad Hardware & 1 $\times$ H100 \\
+    \quad GPU-hours & 12 per run, 60 in total \\
+    \bottomrule
+  \end{tabular}
+\end{table}

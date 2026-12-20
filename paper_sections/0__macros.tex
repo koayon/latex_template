@@ -18,6 +18,12 @@
 \newcommand{\fix}{\marginpar{FIX}}
 \newcommand{\new}{\marginpar{NEW}}
 
+% A grey box that says what a figure will show: \figplaceholder[height]{Description}
+\newcommand{\figplaceholder}[2][4cm]{%
+  \fcolorbox{gray}{gray!8}{%
+    \parbox[c][#1][c]{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+\centering\small\textcolor{darkgray}{\textbf{[FIGURE]}\\[4pt] #2}}}}
+
 % MATHS
 % styles/math_commands.tex already defines \R, \E, \argmin, \argmax, \KL, \Var and \softmax.
 % It also defines a bold symbol for every letter:
@@ -60,6 +66,14 @@
 \newcommand{\orangecircle}{\textcolor{orange}{\ding{108}}}
 \newcommand{\redcross}{\textcolor{red}{\ding{55}}}
 \newcommand{\staricon}{\textcolor{yellow!80!black}{\ding{72}}}
+
+% TOKEN HIGHLIGHTING
+% Shade each token by a score from 0 to 100, such as how strongly a feature fires.
+% Put the space inside the token, and write the tokens without gaps between them:
+%   \tok{0}{The}\tok{85}{ cat}\tok{30}{ sat}
+% Say in the caption what the shading means.
+
+\newcommand{\tok}[2]{{\setlength{\fboxsep}{0pt}\colorbox{cbOrange!#1}{\strut#2}}\allowbreak}
 
 % QUOTES
 
